@@ -1,0 +1,2339 @@
+\chapter{Grundlagen}
+\section{Hardware - Systemaufbau}
+\textnormal{Im Modul APROG wird ein Raspberry PI 4B verwendet mit einem eigens entwickelten Hat. Dieser hat LEDs, einen Button, Sensoren und den tinyK22 aus PRG\_G und MCFUN. Die ganze Hardware funktioniert anahnd des untenstehenden Blockschaltbilds:}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-09-25_081938852.png}
+\end{figure}
+
+\section{Was ist C\# und .NET?}
+\textnormal{Ursprünglich ist C\# eine Kopie von Java für objektorientierte Programmierung (OOP). Mit C\# und .NET kann eine vollständig plattfromunabhänge Programmierumgebung geschaffen werden.}
+
+\subsection{C\#}
+\textnormal{Die Programmiersprache C\# ist unabhängig der Plattform. Der C\#-Code ist dann zuerst in eine Zwischensprache (CIL - Common Intermediate Language) übersetzt. Diese Sprache ist plattform neutral. Von dieser cIL wird dann durch einen Just-In-Time-Compiler (CLR - Common Language Runtime) in Maschinencode übersetzt, in Abhängigkeit der Plattform.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-09-25_083441129.png}
+\end{figure}
+
+\subsection{.NET}
+\textnormal{.NET-Framework ist veraltet. Neu ist es .NET Core, jedoch steht vielfach einfach .NET. Dies ist neu open-source und cross platform. Es gibt noch andere CLI:}
+
+\begin{itemize}
+    \item XAMARIN (Handy Apps, iOS, Android)
+    \item Mono (OSX, Linux, Windows)
+\end{itemize}
+
+\section{OOP vs. POP}
+\textnormal{POP: Procedure oriented Programming, OOP: Object oriented Programming.}
+\begin{table}[H]
+    \centering
+    \tabularcount
+
+    \begin{tabular}{p{0.45\columnwidth} | p{0.45\columnwidth}}
+        \textbf{POP} & \textbf{OOP}\\
+        \hline
+        Aufteilung in Funktionen & Aufteilung in Objekte\\
+        \hline
+        Arbeitet mit Algorithmen & Arbeitet mit Daten\\
+        \hline
+        Bezogen auf reelle Welt & Bezogen auf reelle Welt\\
+        \hline
+        Top-Down Ansatz & Bottom-Up Ansatu\\
+        \hline
+        Einfache Zugriffsregeln und Sichtbarkeit & Data Hiding\\
+        \hline
+        Effiziente Ressourcen-Nutzung & Braucht mehr Rechnerressourcen
+    \end{tabular}
+\end{table}
+
+\chapter{C\#-Syntax}
+
+\section{Aufbau eines C\#-Programms}
+\textnormal{Ein Programm in C\# beinhaltet immer mindestens eine Klasse, die \mintinline{latex}{main}-Methode, \mintinline{latex}{using}-Direktive mit \mintinline{latex}{System}-Namespace und einem optionalen \mintinline{latex}{namespace}:}
+
+\begin{lstlisting}
+using System;
+namespace HelloWorld{
+    class Program{
+        static void Main(string[] args){
+            Console.WriteLine("Hello World!");
+        }
+    }
+}
+\end{lstlisting}
+\newcolumn
+
+\subsection{Die \mintinline{latex}{using}-Direktive / \mintinline{latex}{System}-Namespace}
+\textnormal{.NET bietet nützliche Klassen, die in verschiedene Namespaces unterteilt sind. Der \mintinline{latex}{System}-Namespace ist der am häufigsten verwerwendete Namespace. Auf Klassen und deren Methoden kann direkt zugegriffen werden:}
+\begin{lstlisting}
+System.Console.WriteLine("Welcome");
+\end{lstlisting}
+
+\textnormal{Mittels der \mintinline{latex}{unsing}-Direktive können Namespaces eingebunden werden. Der Zugriff erfolgt dann über:}
+\begin{lstlisting}
+using System;
+...
+...
+Console.WriteLine("Welcome");
+\end{lstlisting}
+
+\subsubsection{Die Klasse \mintinline{latex}{System.String}}
+\textnormal{In C\# können die Strings nicht verändert werden. Jedesmal, wenn ein String neu zugewiesen wird, wird eine Kopie des ursprünglichen Strings erstellt. Die Strings können mit dem $+$-Operator Verkettet werden. Mittels Indezierung kann auf die einzelnen Zeichen zugegriffen werden. Wichtige Stringoperationen sind:}
+\begin{lstlisting}
+string s = "Advanced Programming";
+
+char ch = s[4];         // Zugriff auf Zeichen
+int len = s.Length;     // Laenge des Strings
+
+if (s1 == s2) {
+ // Vergleich von zwei Strings
+}
+\end{lstlisting}
+
+\subsection{Die Klasse}
+\textnormal{Ein C\#-Code besteht aus Klassen, Strukturen und Typen. Eine Klasse ist eine Sammlung von Daten und Methoden.}
+\begin{lstlisting}
+class MyClassName{
+...
+...
+...
+}
+\end{lstlisting}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Tipps:]
+    \begin{itemize}
+        \item Pro Datei eine Klasse
+        \item Klassenname = Dateiname
+        \item Klassennamen in PascalCase
+    \end{itemize}
+\end{tcolorbox}
+
+\subsection{Die \mintinline{latex}{main}-Methode}
+\textnormal{Die \mintinline{latex}{main}-Methode ist der Einstiegspunkt des Programmes und wird als \mintinline{latex}{public static} deklariert. Neu in C\#: Es dürfen mehrere Klassen eine \mintinline{latex}{main}-Methode haben. Wird die \mintinline{latex}{main}-Methode beendet (mit \mintinline{latex}{return}). Mögliche Deklarationen sind:}
+\begin{lstlisting}
+public static void Main() {...}
+public static int Main() {...}
+
+public static void Main(string[] args) {...}
+public static int Main(string[] args) {...}
+\end{lstlisting}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=\mintinline{latex}{static} oder \mintinline{latex}{public static}?:]
+    Die \mintinline{latex}{main}-Methode muss nur \mintinline{latex}{static} sein. Der Ausdruck \mintinline{latex}{public} ist optional. 
+\end{tcolorbox}
+
+\section{Datentypen}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{l l l l}
+    \textbf{Schlüsselwort} & \textbf{Alias} & \textbf{C} & \textbf{Wertebereich}\\
+    sbyte&\mintinline{latex}{System.SByte}&\mintinline{latex}{int8_t}&-128...127\\
+    short&\mintinline{latex}{System.Int16}&\mintinline{latex}{int16_t}&-32768...32767\\
+    int&\mintinline{latex}{System.Int32}&\mintinline{latex}{int32_t}&$-2^{31}$...$2^{31}-1$\\
+    long&\mintinline{latex}{System.Int64}&\mintinline{latex}{int64_t}&$-2^{63}$...$2^{63}-1$\\
+    byte&\mintinline{latex}{System.Byte}&\mintinline{latex}{uint8_t}&0...255\\
+    ushort&\mintinline{latex}{UInt16}&\mintinline{latex}{uint16_t}&0...65535\\
+    uint&\mintinline{latex}{System.UInt32}&\mintinline{latex}{uint32_t}&0...$2^{32}-1$\\
+    ulong&\mintinline{latex}{System.UInt64}&\mintinline{latex}{uint64_t}&0...$2^{64}-1$\\
+    float&\mintinline{latex}{System.Single}&\mintinline{latex}{float}&$\pm1.E-45$...$\pm3.4E38$\\
+    double&\mintinline{latex}{System.Double}&\mintinline{latex}{double}&$\pm5E-324$...$\pm1.7E308$\\
+    decimal&\mintinline{latex}{System.Decimal}&-&$\pm1E-28$...$\pm7.9E28$\\
+    bool&\mintinline{latex}{System.Boolean}&\mintinline{latex}{bool}&true, false\\
+    char&\mintinline{latex}{System.Char}&-&Unicode-Zeichen\\
+    \end{tabular}
+\end{table}
+\newpage
+
+\subsection{Datentypen Casting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-09-25_104852845.png}
+\end{figure}
+
+\textnormal{Es gibt zwei verschiedene Arten Datentypen zu casten. Das implizite Casten heisst, dass ein kleinerer Datentyp automatisch in ein grösserer Datentyp gecastet wird. Das explizite Casten wird durch den Programmierer verlangt, in welcher Datentyp die Variable gecastet wird. Es kann zu Datenverlust kommen!}
+
+\begin{lstlisting}
+int j = int.MaxValue;
+long longVar = j;               // implicit cast
+
+long.longVar = long.MaxValue;
+int i = (int)longVar;           // explicit cast
+\end{lstlisting}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Achtung!]
+    Beim Casting muss auf signed und unsigned geschaut werden. Decimal besitzt eine höhere Auflösung als double auf aber einen kleinerern Wertebereich. Decimal 128Bits vs. double 64Bits!
+\end{tcolorbox}
+
+\subsection{Enum (Aufzählungstyp)}
+\textnormal{Enum können ausserhalb von Klassen deklariert werden (innerhalb Stufe Namespaces).}
+\begin{lstlisting}
+// Deklaration
+enum colors {Red, Green, Blue}; // Values Red = 0, Green = 1, Blue = 2
+enum colors2 {Red = 1, Green = 2, Blue = 4, Yellow = Red | Green};
+enum filemode:byte {Read=(1<<0), Write=(1<<1), Execute=(1<<2)};
+
+// Verwendung
+Colors c = Colors.Red;
+Colors c2 = Colors.Blue | Colors.Green;
+
+Filemodes fm = Filemodes.Read | Filemodes.Write;
+// Maskieren von Bits
+if ((fm & FileModes.Write) != 0) {
+    Console.WriteLine("Write Access");
+};
+\end{lstlisting}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=enum Trivia]
+    \begin{itemize}
+        \item Die möglichen Operationen mit Enums sind Vergleiche, Additionen, Inkrement, Dekrement, Bitweise Logisch. Aber Achtung! Es verbirgt sich hinter dem Enum zwar eine Zahl, jedoch wird nicht überprüft, ob das Resultat immer noch ein gültiges Enum als Resultat errechnet hat!
+        \item Enums können in eine int gecastet werden und umgekehrt
+        \item Die Klasse \mintinline{latex}{System.Enum} stellt Operationen für Enums zur Verfügung
+        \item \textbf{Namensgebung} mit \textbf{s}, falls die Enums gemischt werden können!
+        \item \textbf{Namensgebung} ohne \textbf{s}, falls nur einer gewählt werden sollte!
+        \item \mintinline{latex}{[flags]}, wenn die Wörter hinter Enum-Werten für den Debug Prozess einfacher sind.
+    \end{itemize}
+\end{tcolorbox}
+
+\section{Arrays}
+
+\subsection{Eindimensionale Arrays}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=enum Trivia]
+    \begin{itemize}
+        \item Arrays liegen in C\# immer im Heap
+        \item Eckige Klammer ist beim Datentyp vorne
+    \end{itemize}
+\end{tcolorbox}
+
+\textnormal{Eindimensionale Arrays können auf verschiedene Wege initialisiert werden:}
+\begin{lstlisting}
+// initialisieren von einem Array mit drei Elementen
+int[] array1 = new int[3];
+int[] array2 = new int[]{1,2,3};
+\end{lstlisting}
+\newcolumn
+
+\subsection{Mehrdimensionale Arrays}
+\textnormal{Es gibt zwei verschiedene Arten von mehrdimensionalen Arrays:}
+
+\subsubsection{Rechteckige Arrays}
+\begin{lstlisting}
+int[,] rectArray = new int[3,2];
+
+int[,] rectArray2 = new int[,]{{1,2},{3,4},{5,6}}
+\end{lstlisting}
+
+\subsubsection{Jagged, ausgefranste Arrays}
+\begin{lstlisting}
+int[][] jaggedArray = new int[3][];
+jaggedArray[0] = {1,2,3,4,5,6,7,8};
+jaggedArray[1] = {1,2,3,5};
+jaggedArray[2] = {1,2,3,4,5};
+\end{lstlisting}
+
+\section{Operatoren / Rangreihenfolge}
+\begin{table}[H]
+    \centering
+    \tabularcount
+
+    \begin{tabular}{p{0.2\columnwidth} | p{0.7\columnwidth}}
+        \textbf{Category} & \textbf{Operators}\\
+        \hline
+        Primary&\textnormal{\mintinline{latex}{(X),x.y,x?.y,x?[y],f(x),a[x],x++,y--,new,}
+        \mintinline{latex}{typeof,checked,unchecked,default[T],}}
+        \mintinline{latex}{delegate,sizeof,->}\\
+        \hline
+        Unary&\textnormal{\mintinline{latex}{+x,-x,!x,~x,++x,--x,(T)x, await, &x, *x}}\\
+        \hline
+        Multiplicative&$*,/,\%$\\
+        \hline
+        Additive&$+,-$\\
+        \hline
+        Shift&\mintinline{latex}{<<,>>}\\
+        \hline
+        Relational&\mintinline{latex}{<,<=,>,>=,is,as}\\
+        \hline
+        Equality&\mintinline{latex}{==,!=}\\
+        \hline
+        Logical AND&\mintinline{latex}{&}\\
+        \hline
+        Logical XOR&\mintinline{latex}{^}\\
+        \hline
+        Logical OR&\mintinline{latex}{|}\\
+        \hline
+        Conditional AND&\mintinline{latex}{&&}\\
+        \hline
+        Conditional OR & \mintinline{latex}{||}\\
+        \hline
+        Null-Coalescing&\mintinline{latex}{x??y}\\
+        \hline
+        Conditional&\mintinline{latex}{t?x:y}\\
+        \hline
+        Assignment&\mintinline{latex}{=,+=,-=,*=,/=,\%=,&=,|=,^=,<<=,>>=}
+    \end{tabular}
+\end{table}
+
+\section{Bedingungen}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Achtung!]
+    Die Expression bzw. die Bedingung MUSS in C\# immer true oder false ergeben! Es darf keine Zahl drin stehen. Damit dasselbe verhalten wie \mintinline{latex}{if(number)} in C\# erreicht werden kann, muss \mintinline{latex}{if(number!=0) geschrieben werden.}
+\end{tcolorbox}
+
+\begin{lstlisting}
+int number = 10;
+
+if (number > 0) {
+    Console.WriteLine("Zahl ist positiv");
+}
+else if (number < 0) {
+    Console.WriteLine("Zahl ist negativ");
+}
+else {
+    Console.WriteLine("Die Zahl ist 0");
+}
+\end{lstlisting}
+
+\section{switch Anweisung}
+\textnormal{Das Switch Statement in C\# hat den Unterschied zu dem von C, dass Fälle zusammengenommen werden können. Jedoch muss, sobald in Anweisung hineingetaucht wird, immer mit \mintinline{latex}{break;, return;, throw;} beendet werden.}
+\begin{lstlisting}
+country = "Switzerland"
+
+switch (country) {
+    case "Germany":
+    case "Austria":
+    case "Switzerland":
+        Console.WriteLine("Language: German");
+        break;
+    case "England":
+    case "USA":
+        Console.WriteLine("Language: English");
+        break;
+    default:
+        Console.WriteLine("Error!");
+}
+\end{lstlisting}
+\newpage
+
+\section{Schleifen}
+\subsection{for}
+\begin{lstlisting}
+for (int i = 0; i < 100; i++) {
+
+}
+\end{lstlisting}
+
+\subsection{while}
+\begin{lstlisting}
+while (i < 100) {
+    i++;
+}
+\end{lstlisting}
+
+\subsection{do-while}
+\begin{lstlisting}
+do {
+ i++;
+} while (i < 100);
+\end{lstlisting}
+
+\subsection{foreach}
+\textnormal{Mit der \mintinline{latex}{foreach}-Anweisung kann durch vordefinierte Arrays und Collections iteriert werden.}
+\begin{lstlisting}
+int[] myArray = {1,2,3,4,56,243,1234};
+
+foreach (int item in myArray) {
+    Console.WriteLine(item);
+}
+\end{lstlisting}
+
+\section{Kommentare}
+\begin{lstlisting}
+
+// Einzeiliger Kommentar
+
+/*
+* Mehrzeiliger
+*
+* Kommentar
+*/
+
+/// <summary>
+/// XML - Kommentar! 
+/// </summary>
+\end{lstlisting}
+
+\chapter{Wichtige Klassen}
+\section{Console}
+\textnormal{Die Console Klasse ermöglicht den Zugriff auf die Standard Streams des Systems (Tastatur, Bildschrim). Die Streams für Input, Output, Error können umgeleitet werden.}
+\begin{lstlisting}
+namespace MyNameSpace {
+    class MyProgram {
+        static void Main(string[] args) {
+            // Zeile ausgeben
+            System.Console.WriteLine("Hello");
+
+            // Zeile einlesen
+            System.Console.Readline();
+            // Zeichen einlesen
+            System.Console.ReadKey();
+        }
+    }
+}
+\end{lstlisting}
+
+\subsection{Bildschirmausgabe}
+\begin{lstlisting}
+int a = 5;
+int b = 7;
+int result = a + b;
+
+// C-Style
+Console.WriteLine("The Sum of {0} and {1} is {2}", a,b,result);
+// C#-Style
+Console.WriteLine("The Sum of " + a + " and " + b + " is " + result);
+// new C#-Style 
+Console.WriteLine($"The sum of {a} and {b} is {result}");
+\end{lstlisting}
+
+\subsection{Formatierte Ausgabe}
+\begin{lstlisting}
+{index[,alignment][:formatString]}
+\end{lstlisting}
+
+\textnormal{Der Index bezieht sich auf die Reihenfolge der Argumente und startet bei Null:}
+\begin{lstlisting}
+Console.WriteLine("Ausgabe: {1}, {0}",10,20);
+\end{lstlisting}
+\begin{verbatim}
+    Ausgabe: 20, 10
+\end{verbatim}
+
+\textnormal{Negative alignment Zahlen bedeuten links ausgerichtet. Die positiven rechts ausgerichtet. So kann einfach eine Tabellenform ausgegeben werden.}
+\begin{lstlisting}
+Console.WriteLine("[{0,-10}]\n[{1,10}]",10,20);
+\end{lstlisting}
+\begin{verbatim}
+    10________
+    ________20
+\end{verbatim}
+\newcolumn
+
+\subsection{Tastatureingabe}
+\begin{lstlisting}
+// Wartet auf Tastendruck und liefert Info
+ConsoleKeyInfo info = Console.ReadKey();
+
+// Liefert naechstes Zeichen des Streams
+int ch = Console.Read();
+
+// Liefert die Zeile, wartet bis Enter gedrueckt
+string s = Console.ReadLine();
+\end{lstlisting}
+
+\section{System.Object}
+\textnormal{\mintinline{latex}{Object} ist die Kurzform von \mintinline{latex}{System.Object}. Alle Referenz- und Wertetypen sind direkt oder indirekt von \mintinline{latex}{object} abgeleitet und erlaubt generische Methoden.}
+
+\subsection{\mintinline{latex}{Object.Equals}}
+\textnormal{Vergleicht zwei Objekte ob sie gleich sind.}
+\begin{lstlisting}
+if(a.Equals(b))
+{
+    ...
+}
+\end{lstlisting}
+
+\subsection{\mintinline{latex}{Object.ToString}}
+\textnormal{Konvertiert das Objekt in einen String.}
+\begin{lstlisting}
+Console.WriteLine(a.ToString());
+\end{lstlisting}
+
+\subsection{\mintinline{latex}{Object.GetType}}
+\textnormal{Liefert die Typenbeschreibung für das Objekt.}
+\begin{lstlisting}
+System.Type type = a.GetType();
+\end{lstlisting}
+
+\subsection{\mintinline{latex}{Object.GetHashCode}}
+\textnormal{Liefert den \mintinline{latex}{int} Hashcode zurück.}
+\begin{lstlisting}
+int hash = a.GetHashCode();
+\end{lstlisting}
+
+\section{Stack}
+\textnormal{Die Stack Klasse repräsentiert einen LIFO (Last In Last Out) Speicher.}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  0.25\columnwidth]{img/Bild_2024-11-06_103104343.png}
+\end{figure}
+
+\subsection{Methoden}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{p{0.2\columnwidth} | p{0.7\columnwidth}}
+        \textbf{Methode} & \textbf{Funktionen}\\
+        \hline
+        \mintinline{latex}{Push(T)} & Fügt Element 'T' zuoberst auf dem Stack ein.\\
+        \hline
+        \mintinline{latex}{Pop()} & Entfernt das oberste Element vom Stack und gibt dieses zurück.\\
+        \hline
+        \mintinline{latex}{Peek()} & Gibt das oberste Element im Stack zurück, ohne es zu entfernen.\\
+        \hline
+        \mintinline{latex}{Contains(T)} & Überprüft, ob das Element 'T' im Stack existiert.\\
+        \hline
+        \mintinline{latex}{Count()} & Gibt die Anzahl Elemente im Stack zurück.\\
+        \hline
+        \mintinline{latex}{Clear()} & Entfernt alle Elemente vom Stack.
+    \end{tabular}
+\end{table}
+\newpage
+
+\subsection{Implementationsbeispiel}
+\begin{lstlisting}
+using System.Collection.Generic;
+
+// Initialisierung des Stacks
+Stack<int> myStack = new Stack<int>();
+myStack.push(1);
+myStack.push(2);
+myStack.push(3);
+
+// prints 3, Stack neu 2 Elemente gross
+Console.WriteLine(myStack.Pop());
+
+// prints 2, Stack immernoch 2 Elemente gross
+Console.WriteLine(myStack.Peek());
+
+// "Stacksize: 2"
+Console.WriteLine($"Stacksize: {myStack.Count()}");
+
+myStack.Contains(2);    // true
+myStack.Contains(10);   // false
+
+myStack.Clear(); //Entfernt alle Elemente vom Stack
+\end{lstlisting}
+
+\section{Queue}
+\textnormal{Die Queue repräsentiert einen FIFO (First in First Out) Speicher. Diese Art von Speicher kann als Beispiel in der Datenverarbeitung verwendet werden. Sie werden in derselben Reihenfolge verarbeitet, wie sie abgelegt wurden.}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  0.25\columnwidth]{img/Bild_2024-11-06_101520923.png}
+\end{figure}
+
+\subsection{Methoden}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{p{0.2\columnwidth} | p{0.7\columnwidth}}
+        \textbf{Methode} & \textbf{Funktionen}\\
+        \hline
+        \mintinline{latex}{Enqueue(T)} & Fügt Element 'T' zuhinderst an der Queue an.\\
+        \hline
+        \mintinline{latex}{Dequeue()} & Entfernt das vorderste Element von der Queue und gibt dieses zurück.\\
+        \hline
+        \mintinline{latex}{Peek()} & Gibt das vorderste Element in der Queue zurück, ohne es zu entfernen.\\
+        \hline
+        \mintinline{latex}{Contains(T)} & Überprüft, ob das Element 'T' in der Queue existiert.\\
+        \hline
+        \mintinline{latex}{Count()} & Gibt die Anzahl Elemente in der Queue zurück.\\
+        \hline
+        \mintinline{latex}{Clear()} & Entfernt alle Elemente von der Queue.
+    \end{tabular}
+\end{table}
+
+\subsection{Implementationsbeispiel}
+\begin{lstlisting}
+using System.Collection.Generic;
+
+// Queue initialisieren
+Queue<string> myQueue = new Queue<string>();
+myQueue.Enqueue("HSLU");
+myQueue.Enqueue("T&A");
+myQueue.Enqueue("Horw");
+
+// prints "HSLU", neu: 2 Elemenete
+Console.WriteLine(myQueue.Dequeue()); 
+
+// prints "T&A", immernoch 2 Elemente
+Console.WriteLine(myQueue.Peek());
+
+// "Elements in Queue 2"
+Console.WriteLine($"Elements in Queue {myQueue.Count()}");
+
+myQueue.Contains("T&A"); // true
+myQueue.Contains("Luzern"); // false
+
+myQueue.Clear(); // alles loeschen
+\end{lstlisting}
+
+\section{Sorted-Sets}
+\textnormal{Storted Sets sind generische Sammlungen mit sortiertem Inhalt. Änderungen der Sortierten Werte werden nihct unterstützt. Die Elemente sind unique und dürfen nicht doppelt vorkommen. Doppelte Elemente werden ignoriert und nicht hinzugefügt.}
+
+\subsection{Methoden}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{p{0.3\columnwidth} | p{0.6\columnwidth}}
+        \textbf{Methode} & \textbf{Funktionen}\\
+        \hline
+        \mintinline{latex}{Add(T item)} & Fügt ein Element zur Menge hinzu, falls es nicht existiert.\\
+        \hline
+        \mintinline{latex}{Remove(T item)} & Entfernt das Element aus dem Set, sofern es existiert.\\
+        \hline
+        \mintinline{latex}{Contains(T item)} & Überprüft, ob ein Element in der Menge enthalten ist.\\
+        \hline
+        \mintinline{latex}{Min/Max} & Liefert das kleinste oder das grösste Element im Set zurück.\\
+        \hline
+        \mintinline{latex}{Count()} & Gibt die Anzahl Elemente im Set zurück.\\
+        \hline
+        UnionWith (IEnumerable<T>)& Führt eine Vereinigung mit einem anderen Set durch.\\
+        \hline
+        IntersectWith (IEnumerable<T>) & Führt eine Schnittmenge mit einem anderen Set durch.
+    \end{tabular}
+\end{table}
+\newcolumn
+
+\subsection{Implementationsbeispiel}
+\begin{lstlisting}
+// Initialisieren eines SortedSets
+SortedSet<int> zahlen = new SortetSet<int>();
+
+zahlen.Add(5);
+zahlen.Add(1);
+zahlen.Add(3);
+zahlen.Add(7);
+zahlen.Add(1); // wird ignoriert (Duplikat)
+// Set ist nun automatisch Sortiert
+
+// Ausgabe gesamtes Set:
+foreach (int zahl in zahlen)
+{
+    Console.WriteLine(zahl);
+}
+
+zahlen.Contains(3); // true
+zahlen.Remove(5); // entfernt 5
+zahlen.Min; // 1
+zahlen.Max; // 7
+zahlen.Count; // 3
+\end{lstlisting}
+
+\section{Linked-List}
+\textnormal{Die \mintinline{latex}{LinkedList<T>} ist eine Sammlung im Namespace \mintinline{latex}{System.Collections.Generic}, die eine doppelt verknüpfte Liste erstellen und bearbeiten, erweitern usw. kann. Wie der Namespace schon andeutet, ist die Liste von generischem Datentyp. Im Vergleich zu anderen Listen und Arrays sind die Elemente über Referenzen miteinander verknüpft. Die Collection ist nach dem Prinzip einer «doppelt verknüpften Liste aufgebaut. Das bedeutet, dass im Listenelement nicht nur das nächste Element, sondern auch das vorherige Element referenziert ist. Weiter ist im Vergleich zum Array oder zur gewöhnlichen Liste, dass man nicht über einen numerischen Index auf ein Element der linked-list zugreifen kann. Zudem ist die Grösse der linked-list dynamisch und wird je nach Aktion (zufügen/entfernen) vergrössert oder verkleinert.}
+
+\subsection{Methoden}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{p{0.3\columnwidth} | p{0.6\columnwidth}}
+        \textbf{Methode} & \textbf{Funktionen}\\
+        \hline
+        \mintinline{latex}{AddFirst()} & Fügt das Element an den Anfang der Liste hinzu und gibt die Referenz für das Element zurück.\\
+        \hline
+        \mintinline{latex}{AddAfter(referenz,}  & Fügt das Element nach dem via Referenz \\
+        \mintinline{latex}{element)} & angegebenen Element an und gibt die neue Referenz zurück.\\
+        \hline
+        \mintinline{latex}{AddLast()} & Fügt das Element am Ende der Liste hinzu und gibt die Referenz des letzten Elements zurück.\\
+        \hline
+        \mintinline{latex}{Clear()} & Löscht alle Elemente aus der Liste.\\
+        \hline
+        \mintinline{latex}{Contains(Element)} & Gibt ein boolescher Wert zurück, ob Element in Liste vorhanden ist oder nicht.\\
+        \hline
+        \mintinline{latex}{Find(element)} & Sucht die Referenz des mitgegebenenen Elements in der Liste und gibt diese zurück.\\
+        \hline
+        \mintinline{latex}{FindLast()} & Sucht das Ende der Liste und gibt dessen Referenz zurück.\\
+        \hline
+        \mintinline{latex}{Remove(element)} & Entfernt das Element aus der Liste. Ist es nicht vorhanden, wird diese Anweisung übergangen, bzw es passiert nichts.\\
+        \hline
+        \mintinline{latex}{RemoveFirst()} & Entfernt erstes Element in der Liste\\
+        \hline
+        \mintinline{latex}{RemoveLast()} & Entfernt das letzte Element in der Liste\\
+    \end{tabular}
+\end{table}
+
+\subsection{Implementationsbeispiel}
+\begin{lstlisting}
+// init
+LinkedList<int> list = new LinkedList<int>();
+
+LinkedListNode<int> firstNode = list.AddFirst(1);
+list.AddLast(2); 
+list.AddLast(3); 
+list.AddAfter(firstNode, 4); 
+
+list.Remove(2);
+list.Remove(firstNode);
+
+foreach (int number in list)
+{
+    Console.WriteLine(number);
+}
+// Ausgabe: 4 3
+\end{lstlisting}
+
+\section{Dictionaries}
+\textnormal{Ein Dictionary in C\# ist eine generische Sammlung (generic collection), die «key-value», Schlüssel-Wert-Paare speichert. Es ist Teil des Namespace System.Collections.Generic und implementiert die Schnittstelle \mintinline{latex}{IDictionary<TKey, TValue>}. Die Schlüssel in einem Dictionary müssen eindeutig sein und können nicht null sein, während die Werte null oder doppelt sein können.}
+
+\subsection{Methoden}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{p{0.3\columnwidth} | p{0.6\columnwidth}}
+        \textbf{Methode} & \textbf{Funktionen}\\
+        \hline
+        \mintinline{latex}{Add(key, value)} & Fügt den Wert mit dem angegebenen Key in das Dictionary hinzu. Ist der Key bereits vorhanden, wird eine Exception erzeugt.\\
+        \hline
+        \mintinline{latex}{ContainsKey(key)} & Durchsucht Keys nach dem Angegebenen Key. Gibt boolschen Wert zurück.\\
+        \hline
+        \mintinline{latex}{ContainsValue(value)} & Durchsucht Values nach dem Angegebenen Wert. Gibt boolschen Wert zurück.\\
+        \hline
+        \mintinline{latex}{TryGetValue(value,} & Versucht die mitgegebene Value zu finden. \\ 
+        \mintinline{latex}{out <T> result)}& Falls sie vorhanden ist, wird sie in eine Variable geschrieben.
+    \end{tabular}
+\end{table}
+\newpage
+
+\subsection{Implementationsbeispiel}
+\begin{lstlisting}
+// init Variante 1
+IDictionary<int, string> lNumberNames = new Dictionary<int, string>();
+lNumberNames.Add(1, "One");
+lNumberNames.Add(2, "Two");
+lNumberNames.Add(3, "Three");
+
+// init Variante 2
+var lCities = new Dictionary<string, string>()
+{
+{"UK", "London, Manchester, Birmingham"},
+{"USA", "Chicago, New York, Washington"},
+{"India", "Mumbai, New Delhi, Pune"}
+};
+
+// Accessing elements
+Console.WriteLine(lCities["UK"]);
+
+// Checking for a key
+if (lCities.ContainsKey("France"))
+{
+Console.WriteLine(lCities["France"]);
+}
+
+// Checking for a specific value
+if (lCities.ContainsValue("Chicago, New York, Washington"))
+{
+. . .
+}
+
+// Using TryGetValue
+if (lCities.TryGetValue("France", out string lResult))
+{
+Console.WriteLine(lResult);
+}
+
+// Updating elements
+lCities ["UK"] = "Liverpool, Bristol";
+
+if (lCities.ContainsKey("France"))
+{
+lCities["France"] = "Paris";
+}
+
+if (lCities.ContainsKey("France"))
+{
+lCities.Remove("France");
+}
+
+// Enumerating elements
+foreach (var lKeyValuePair in lCities)
+{
+Console.WriteLine("Key: {0}, Value: {1}", lKeyValuePair.Key, lKeyValuePair.Value);
+}
+
+\end{lstlisting}
+
+
+\chapter{C\#-Aufbau}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Achtung!]
+    \begin{itemize}
+        \item Separate Dateien für \mintinline{latex}{enum} und Klassen
+        \item Gleicher Namespace für alle Dateien
+        \item Kleinbuchstaben am Anfang Member \mintinline{latex}{memberVariable}
+        \item Grossbuchstaben für \mintinline{latex}{enum} und Klassen.
+        \item Möglichst immer \mintinline{latex}{private} für Member
+        \item \mintinline{latex}{public} für Klasse und \mintinline{latex}{enum}
+    \end{itemize}
+\end{tcolorbox}
+
+\section{Klassen}
+\textnormal{Klassen sind die Baupläne für die Objekte. Klassen beschreiben gleichartige Objekte. Aus einer Klasse lassen sich anschliessend beliebig viele Objekte erzeugen. Funktionen innerhalb von Klassen werden Methoden genannt. Methoden funktionieren gleich wie Funktionen in C.}
+
+\subsection{Aufbau einer Klasse}
+\begin{lstlisting}
+public class Point 
+{
+    // Deklaration von Membervariablen
+    // Modifier immer private!
+    private int xPos;
+    private int yPos;
+
+    // Konstruktor
+    public Point(int x, int y)
+    {
+        xPos = x; // or this.xPos = x;
+        yPos = y;
+    }
+
+    // Methode
+    public int GetXPos() 
+    {
+        return this.xPos;
+    }
+}
+\end{lstlisting}
+\newcolumn
+
+\subsection{Zugriffsmodifizierer}
+\textnormal{Es gibt Standardmodifizierer:}
+\begin{lstlisting}
+public      // Zugriff von ueberall erlaubt
+private     // Zugriff nur innerhalb Klasse
+internal    // Zugriff innerhalb Assembly
+keiner      // default wird verwendet
+\end{lstlisting}
+
+\textnormal{Es gibt noch spezielle Modifier:}
+
+\subsection{Membervariablen}
+\textnormal{Membervariablen halten den Zustand eines Objektes fest. Jede Membervariable dient zum Speichern von Daten und hat entsprechende Datentypen. Die Daten können während der Laufzeit verändert werden. Sie existieren solange, bis das Objekt gelöscht wird. Sichtbar sind die Membervariablen nur innerhalb der Klasse. Für die Membervariablen wird auf dem Heap Speicher reserviert.}
+
+\subsection{Konstruktor}
+\textnormal{Der Konstruktor initialisiert ein Objekt. Der Konstruktor kann mehrmals existieren (Overloading). Diese Methode wird beim Erstellen des Objektes einmalig aufgerufen und dann nicht mehr. Er besitzt keinen Rückgabewert.}
+
+\subsection{Methoden}
+\textnormal{Der Zugriffsmodifier ist meist \mintinline{latex}{public} oder \mintinline{latex}{private}. Es folgt der Datentyp des Rückgabewerts und dann der Methodenname und Parameter.}
+
+\subsection{Statische Klassenmethoden}
+\textnormal{Definition wird mit dem \mintinline{latex}{static} ergänzt. Die Verwendung ist: diese Methode ist eine gemeinsame Methode für die Klasse. Aufruf ist \mintinline{latex}{Klassenname.Methodenname(...)}. In der Klassendiagramme werden statische Elemente unterstrichen dargestellt.}
+\begin{lstlisting}
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.WriteLine("Hello World!");
+    }
+}
+\end{lstlisting}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Statische Methoden]
+    \textnormal{Die statische Klassenmethode gehört der Klasse und nicht dem Objekt und können aufgerufen werden, ohne zuvor ein Objekt zu erstellen.}
+\end{tcolorbox}
+
+\subsection{Statische Klassenvariablen}
+\textnormal{Werden in der Klasse statt in einem Objekt gespeichert. das sind Variablen deren Wert für alle Objekte gleich sein soll. Der Zugriff erfolgt über \mintinline{latex}{Klassenname.VariablenName}. Klassenvariable gehört der Klasse und nicht dem Objekt. Für den Zugriff muss zuvor kein Objekt instanziert werden. Namensgebung in PascalCase.}
+
+\begin{lstlisting}
+private static int counter;
+\end{lstlisting}
+\begin{lstlisting}
+public class Automobile
+{
+    public static int NumberOfWheels = 4;
+    public static int SizeOfGasTank
+    {
+        get
+        {
+            return 15;
+        }
+    }
+public static void Drive() { }
+}
+\end{lstlisting}
+
+\subsection{Statische Klassen}
+\textnormal{Statische Klassen können nicht instanziert werden. Beinhaltet statische Methoden und Variablen.}
+
+\begin{lstlisting}
+public static class MyStaticClass
+{
+    ...
+}
+\end{lstlisting}
+
+\subsection{Konstanten}
+\textnormal{Werden mit dem Schlüsselwort \mintinline{latex}{const} deklariert. Sie müssen bei der Deklaration initialisiert oder zur Kompilierzeit berechnet werden.}
+\begin{lstlisting}
+public class Calendar
+{
+    public const int Months = 12;
+}
+\end{lstlisting}
+
+\subsection{Readonly}
+\textnormal{Deklaration mittels \mintinline{latex}{readonly}. Muss zwar nicht bei Kompilierung berechnet werden, muss aber im Konstruktor gesetzt werden. Anschliessend kann der Wert nicht mehr verändert werden.}
+
+\begin{lstlisting}
+public class Age 
+{
+    private readonly int year
+    public Age(int year)
+    {
+        this.year = year;
+    }
+}
+\end{lstlisting}
+\newpage
+
+\section{Singleton}
+\textnormal{nur eine Instanz für eine Klasse. Es ist nicht möglich mehrere Klassen dieser Klasse zu erstellen.}
+
+\section{Objekte}
+\textnormal{Objekte repräsentieren Dinge aus der realen Welt. Die Objekte aus der Welt werden als Software-Objekte modelliert. Objekte werden auch Instanzen genannt. Attribute bzw. Daten eines Objekts werden nur mittels Methoden bearbeitet.}
+
+\subsection{Erstellen eines Objekts}
+\textnormal{Mittels \mintinline{latex}{new} wird ein neues Objekt erstellt. Wird es nicht mehr benötigt, kann dieses \mintinline{latex}{null} gesetzt werden, damit dieses Zerstört wird. Es ist jedoch nicht notwendig, dass dieses null gesetzt wird.}
+\begin{lstlisting}
+// siehe oben Klasse erstellen
+p1 = new Point(3,2);
+
+// sobald nicht mehr verwendet
+p1 = null;
+\end{lstlisting}
+
+\section{Overloading von Methoden}
+\textnormal{Namen der Methode kann mehrmals innerhalb einer Klasse vorkommen. Die Methode, welche dann aufgerufen wird, ist die, welche mit den Datentypen der mitgegebenen Parametern übereinstimmt.}
+\begin{lstlisting}
+public int Area(int width, int height)
+{
+    return width*height;
+}
+
+public double Area(double width, double height)
+{
+    return width*height;
+}
+
+public int Area(Point a, Point b)
+{
+    int w = a.xPos - b.xPos;
+    int h = a.yPos - b.yPos;
+    if (w<0) {
+        w = -w;
+    }
+    if (h<0) {
+        h = -h;
+    }
+    return Area(w,h);
+}
+\end{lstlisting}
+
+\section{Default Parameter}
+\textnormal{Werden Parameter nicht mitgegeben, kommt in C\# einen Fehler, da die Programmiersprache keine uninitialisierten Variablen zulässt. Wenn Variablen nicht mitgegeben werden, können Default Parameter hinterlegt werden, wenn Attribute nicht mitgegeben werden:}
+\begin{lstlisting}
+public void Draw(bool inColor = true)
+{
+    // draw in color or bw
+}
+\end{lstlisting}
+\textnormal{Wird \mintinline{latex}{inColor} nicht mitgegeben, wird standardmässig \mintinline{latex}{inColor = true} gesetzt.}
+
+\section{Abstrakte Klassen}
+\textnormal{Das Ziel von abstrakten Klassen ist, dass Methoden definiert werden, welche aber nicht in der Klasse Implementiert werden, sondern erst in der abgeleiteten Klasse dann. Die abstrakten Klassen werden mit dem Schlüsselwort \mintinline{latex}{abstract} gekennzeichnet. Die abstrakten Methoden haben dann keine Implementation und sind implizit auch \mintinline{latex}{virtual}. Eine Klasse mit abstrakten Klassen muss dann auch mit \mintinline{latex}{abstract} gekennzeichnet werden.}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Trivia abstrakte Klassen]
+    \begin{itemize}
+        \item Schlüsselwort \mintinline{latex}{abstract}
+        \item Abstrakte Methoden haben keine Implementation
+        \item Abstrakte Klassen können nicht instanziert werden
+        \item es gibt keine abstrakten Variablen!
+    \end{itemize}
+\end{tcolorbox}
+
+\begin{lstlisting}
+// abstrakte Klasse
+public abstract class Shape
+{
+    protected int xPos;
+    protected int yPos;
+
+    public void Move(int newX, int newY)
+    {
+        xPos = newX;
+        yPos = newY;
+    }
+    // abstrakte Methode
+    public abstract void Draw();
+}
+\end{lstlisting}
+\newcolumn
+
+\subsection{Implementationsbeispiel}
+\begin{lstlisting}
+public abstract class Vehicle
+{
+    public abstract void Display();
+}
+\end{lstlisting}
+\begin{lstlisting}
+public class Bus : Vehicle
+{
+    public override void Display()
+    {
+        Console.WriteLine("Bus");
+    }
+}
+\end{lstlisting}
+
+\textnormal{Abstrakte Methoden werden in der abgeleiteten Klasse mit dem Schlüsselwort \mintinline{latex}{override} implementiert.}
+
+\subsection{Was kann alles abstrakt implementiert werden?}
+\begin{itemize}
+    \item Klassen
+    \item Methoden
+    \item Properties
+    \item Indexer
+\end{itemize}
+
+\chapter{Vererbung}
+\textnormal{Vererbung erlaubt es Klassen als Erweiterung zur Basisklasse zu definieren. Die Eigenschaften der Basisklasse werden dann von der abgeleiteten Klasse übernommen und implementieren zusätzlich nur noch die speziellen Funktionen.}
+
+\section{Vererbung von Konstruktoren}
+\textnormal{Vor dem eigenen Konstruktor, wird immer der Konstruktor der Basisklasse ausgeführt. Wird der Konstruktor nicht parameterlos aufgerufen, muss dieser separat aufgerufen werden und die Argumente mitgegeben werden.}
+\begin{lstlisting}
+public DerivedClass : Baseclass
+{
+    public DerivedClass (int x, int y) : base(y)
+    {
+        this.y = y;
+    }
+}
+\end{lstlisting}
+
+
+\section{Implementationsbeispiel}
+\subsection{Basisklasse}
+\begin{lstlisting}
+public class Shape
+{
+    // Origin
+    protected int xPos;
+    protected int yPos;
+
+    public Color col {get; set;}
+
+    public void Move(int newX, int newY)
+    {
+        xPos = newX;
+        yPos = newY;
+    }
+
+    public Shape(int x, int y, Color col)
+    {
+        this.xPos = x;
+        this.yPos = y;
+        this.col = col;
+    }
+}
+\end{lstlisting}
+
+\subsection{Abgeleitete Klasse}
+\begin{lstlisting}
+public class Rectangle : Shape
+{
+    private int width;
+    private int height;
+
+    public Rectangle(int x, int y, Color col, int width, int height) : base(x,y,col)
+    {
+        this.width = width;
+        this.height = height;
+    }
+    public int Area()
+    {
+        return width * height;
+    }
+}
+\end{lstlisting}
+\newpage
+
+\section{Polymorphismus (Vielgestaltigkeit)}
+\textnormal{Basisklassen können virtuelle Methoden definieren und implementieren, welche in abgeleiteten Klassen überschrieben werden können. Während Laufzeit wird der Type des Objekts bestimmt und dessen virtuelle Methode aufgerufen. So kann dieselbe Methode verschiedene Verhalten aufweisen, wenn die Subklasse dies so implementiert hat.}
+
+\subsection{Polymorphe Variablen}
+\textnormal{Variablen sind ebenfalls Polymorph. Diese können Objekte des deklarierten Typs aufnehmen als auch Objekte alle davon vererbten Subtypen.}
+\begin{lstlisting}
+class Programm
+{
+    static void Main(string[] args)
+    {
+        Shape s0 = new Shape();
+        Shape s1 = new Circle();
+        Shape s2 = new Rectangle();
+    }
+}
+\end{lstlisting}
+
+\subsection{Virtuelle Methoden}
+\textnormal{Virtuelle Methoden werden in der Basisklasse implementiert mit der Intention, dass abgeleitete Klassen diese Methode überschreiben können. Diese Methoden werden mit dem Schlüsselwort \mintinline{latex}{virtual} gekennzweichnet. Das Schlüsselwort \mintinline{latex}{override} wird für die Methode verwendet, welche die Methode überschreibt.\\}
+\textnormal{Basisklasse:}
+\begin{lstlisting}
+public class Shape
+{
+    protected int xPos;
+    protected int yPos;
+
+    public virtual void Draw()
+    {
+        Console.WriteLine("Not Implemented.");
+    }
+}
+\end{lstlisting}
+\textnormal{Abgeleitete Klasse:}
+\begin{lstlisting}
+public class Rectangle : Shape
+{
+    private int width;
+    private int height;
+
+    public override void Draw()
+    {
+        Console.WriteLine($"Draw line ...");
+    }
+}
+\end{lstlisting}
+
+\chapter{Arbeiten mit Objekten}
+\textnormal{Namensbereiche \mintinline{latex}{namespace} teilen den Code auf. Zugriff auf eigene Member der Klasse können mittels \mintinline{latex}{this} getätigt werden. Der direkte Zugriff auf die Variablen ausserhalb der Klasse sollte vermieden werden. Dies sollte dann mit \mintinline{latex}{getter} und \mintinline{latex}{setter} Methoden geschehen.}
+
+\section{Namespace}
+\textnormal{Unter Namespace versteht sich um eine Art Kapselung. Alles im selben Namespace 'sieht' sich gegenseitig. Zugriff erfolgt über den Vollständigen Namen oder mittels Erweiterung des Scopes mit \mintinline{latex}{using}.}
+
+\begin{lstlisting}
+namespace { ... }       // Namespace
+
+// Vollstaendiger Zugriff
+System.Console.WriteLinde("Hello World");
+
+// Erweiterung des Scopes
+using System;
+...
+Console.WriteLine("Hello World");
+\end{lstlisting}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Wichtig:]
+    Der Compiler kennt den Scope und bestimmt die Gültigkeit und Sichtbarkeit.
+\end{tcolorbox}
+
+\section{\mintinline{latex}{getter} und \mintinline{latex}{setter} Methoden}
+\textnormal{Wichtig: kein public auf Membervariablen verwenden! Das muss stets auf private sein! Zugriff und Verändern dieser Membervariablen mittels \mintinline{latex}{get} oder \mintinline{latex}{set}.}
+\begin{lstlisting}
+public class Point
+{
+    private int xPos;
+    private int yPos;
+
+    // setter Methode
+    public void setXPos (int value) {
+        this.xPos = value;
+    }
+    // getter Methode
+    public int getYPos () {
+        return this.yPos;
+    }
+}
+\end{lstlisting}
+\newcolumn
+
+\section{Properties}
+\textnormal{Die Properties vereinfachen das Initialisieren der Membervariablen. Die eigentlichen getter und setter Methoden müssen dann nicht komplett ausgeschrieben werden:}
+\begin{lstlisting}
+public class Point
+{
+    private int xPos;
+
+    public int XPos {
+        get { return xPos; }
+        set { xPos = value; }
+    }
+}
+\end{lstlisting}
+
+\subsection{Automatische Properties}
+\textnormal{Die Membervariable muss nicht geschrieben werden:}
+\begin{lstlisting}
+public class Point
+{
+    public int XPos { get; set; }
+}
+
+// Verwendung
+Point p = new Point();
+p.XPos = 5;
+p.XPos++;
+\end{lstlisting}
+
+\textnormal{Diese Member können im setten und getten eingeschränkt werden:}
+\begin{lstlisting}
+// Einschraenkung
+public decimal BankBalance { get; private set; }
+
+// Read only
+public int Delay { get; }
+\end{lstlisting}
+
+\section{Klassendiagramme}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-10-09_101141110.png}
+\end{figure}
+\textnormal{$+$ für public. $-$ für private. $\#$ für protected.}
+
+\section{.NET Klassenbibliothek}
+\textnormal{Die .NET Klassenbibliothek umfasst viele Klassen, welche das Programmieren erleichtern. Diese sind erprobt und getestet und erleichtert den Programmieraufwand.}
+
+\subsection{System.Environment}
+\textnormal{In der Klasse \mintinline{latex}{Environment} gibt nützliche Infos wie: Kommandozeilenargumente, Verzeichnis, Version Betriebssystem, Prozessorzahl, Benutzername und so weiter. Einige nützliche Kommandos sind:}
+
+\begin{lstlisting}
+// Momentaner Dateipfad
+System.Environment.Commandline;
+// Prozessorkernzahl
+System.Environment.ProsessorCount;
+// Benutzername
+System.Environment.UserName;
+\end{lstlisting}
+
+\subsection{Boxing / Unboxing}
+\textnormal{Mittels Boxing lässt sich ein Wertetyp in einen Referenztyp umwandeln. \mintinline{latex}{int float} sind Wertetypen und können in einen Referenztyp umgewandelt werden. Strings können auch geboxt werden. Mittels Unboxing lässt sich ein Referenztyp wieder in ein Wertetyp umgewandelt werden. Dies geschieht explizit.}
+
+\begin{lstlisting}
+// Boxing
+object o = 15; 
+// Unboxing
+int value = (int)o;
+\end{lstlisting}
+\newpage
+
+\section{Collections}
+\textnormal{Collections werden verwendet um Dateien abzulegen. Sie sind dynamisch vergrösserbar und machen dies autonom. Dafür gibt es den \mintinline{latex}{System.Collections} Namespace.}
+\begin{lstlisting}
+public class GenericList<T>
+{
+    public void Add(T input);
+    // bei Laufzeit wird T dann mit dem korrekten Datentyp ersetzt
+}
+\end{lstlisting}
+
+\subsection{Indexer}
+\textnormal{Operator für den indexierten Zugriff auf die Collection.}
+\begin{lstlisting}
+public class Bits
+{
+    private bool[] bits = new bool[32];
+    // eigentlicher Indexer:
+    public bool this[int index]
+    {
+        get { return bits[index]; }
+        set { bits[index] = value; }
+    }
+}
+\end{lstlisting}
+
+
+\section{Generics}
+\textnormal{Generics sind Datentypen, welche bei der Entwicklung noch nicht bekannt sind. Diese Datentypen werden mit einem Platzhalter ersetzt. Die häufigsten Platzahalter sind \mintinline{latex}{T} und können wie ein normaler Datentyp verwendet werden.}
+
+\chapter{Exceptions}
+\textnormal{Die Fehlerbehandlung in C\# wird mittels \mintinline{latex}{try} und \mintinline{latex}{catch} gelöst. Der normale Code kommt in den \mintinline{latex}{try} Block. Ein aufgetretener Fehler kommt in den \mintinline{latex}{catch} Block.}
+
+\begin{lstlisting}
+try {
+    ....
+}
+catch (OverflowException ex) {
+    Console.WriteLine(ex.ToString());
+}
+catch (FormatException ex) {
+    Console.WriteLine(ex.ToString());
+}
+\end{lstlisting}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Merke dir:]
+    Die \mintinline{latex}{catch}-Blöcke werden in der Reihenfolge, in welcher sie im Code geschrieben sind, abgearbeitet. So können Exceptions priorisiert werden.
+\end{tcolorbox}
+
+\section{Allgemeiner catch Block}
+\textnormal{Mittels einem übergeordnetem \mintinline{latex}{catch} Block können mehrere Exceptions abgefangen werden. Achtung - es gibt Ausnahmen, welche separat abgefangen werden müssen:}
+
+\begin{lstlisting}
+try {
+    ....
+}
+catch (Exception ex) {
+    Console.WriteLine(ex.ToString());
+}
+\end{lstlisting}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Merke dir:]
+    Die Ausgabe ändert sich nicht wirklich. Wird ein allgemeiner Exception Block geschrieben, werden einfach alle Fehler ausgegeben. Man muss sich dann einfach um die Fehlertypen kümmern. Ist man nicht interessiert, was für einen Fehlertyp man bekommt, kann das \mintinline{latex}{(Exception)} auch weggelassen und einfach \mintinline{latex}{catch { }} geschrieben werden.
+\end{tcolorbox}
+
+\section{try, catch, finally}
+\textnormal{Wird eine \mintinline{latex}{finally} Klausel implementiert, wird diese immer ausgeführt!}
+\begin{lstlisting}
+try {
+    ....
+}
+catch (Exception ex) {
+    Console.WriteLine(ex.ToString());
+}
+finally {
+    ....
+}
+\end{lstlisting}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Merke dir:]
+    Die \mintinline{latex}{catch} Klausel kann auch weggelassen werden, sofern die Exception egal ist. Im Falle einer Exception wird dann das Programm nach dem \mintinline{latex}{finally} Block abgebrochen. Zum Beispiel können in dem Block noch Dateien fertig geschrieben werden, oder ähnlich.
+\end{tcolorbox}
+\newcolumn
+
+\section{Exception auslösen}
+\textnormal{Mittels \mintinline{latex}{throw new ...} kann eine eigene Exception ausgelöst werden.}
+
+\begin{lstlisting}
+try {
+    int i = int.Parse(Console.ReadLine());
+    if (i < 0) {
+        throw new ArgumentOutOfRangeException ("Bisch du dumm?");
+    }
+}
+catch (Exception ex) {
+    Console.WriteLine(ex.ToString());
+    throw; // weiterreichen nach Teilbehandlung an naechstes catch
+}
+
+\end{lstlisting}
+
+\section{Exception Stack-Trace}
+\textnormal{Bei einer Exception wird rückwärts in der Aufrufkette nach einer passenden \mintinline{latex}{catch}-Klausel gesucht. Wird keine gefunden, wird das Programm kontrolliert zum Abbruch gebracht.}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/{4EDE9A8C-BF94-4F62-9B81-914F97518926}.png}
+\end{figure}
+
+\chapter{Interfaces}
+\textnormal{Falls nur abstrakte Elemente benötigt werden (Klassenvorlage ohne Implementation), kann auch anstelle dieser abstrakten Klasse ein Interface benutzt werden. Es besitzt der Name \mintinline{latex}{interface} und ist eine rein abstrakte Klasse. Kann Methoden, Properties, Indexer und Events beinhalten, jedoch keine Konstanten, Konstruktoren oder Membervariablen. Interfaces sind implizit automatisch \mintinline{latex}{abstract}. Sie dürfen jedoch nicht statisch sein und können von anderen Interfaces erben. Klassen können von EINER anderen Klasse erben, jedoch von MEHREREN Interfaces.}\\
+
+\textbf{Namenskonvention: }\textnormal{Der Name eines Interfaces beginnt immer mit dem Grossbuchstaben \mintinline{latex}{I}.}
+
+\section{Implementation}
+\begin{lstlisting}
+public interface ITransaction
+{
+    void ShowTransaction();
+    double GetAmount();
+}
+\end{lstlisting}
+\begin{lstlisting}
+public class Transaction : ITransaction
+{
+    private string date;
+    private double amount;
+
+    public Transaction()
+    {
+        ...
+    }
+    // implements Interface
+    public double GetAmount()
+    {
+        return amount;
+    }
+    // implements Interface
+    public void ShowTransaction()
+    {
+        Console.WriteLine("...");
+    }
+}
+\end{lstlisting}
+
+\subsection{Das hier geht auch:}
+\begin{lstlisting}
+// Klasse erbt von einer Klasse und implementiert zwei Interfaces
+public class MyClass : MyBaseClass, IList, IDisposable
+{
+    public int void Add(object x) {...}
+    public bool contains(object value) {...}
+}
+\end{lstlisting}
+\newpage
+
+\section{Vorteil von Interfaces}
+\textnormal{Jedes vom Interface vorgegebener Member muss von der Klasse implementiert werden, oder weitergegeben werden mit dem Schlüsselwort \mintinline{latex}{abstract}. Sie müssen dann von der nächsten abgeleiteten Instanz implementiert werden, ansonsten wird das Programm nicht kompilieren.}
+\begin{lstlisting}
+public interface I3
+{
+    void Method();
+}
+
+public abstract class A : I3
+{
+    public abstract void Method();
+}
+
+public class C : A
+{
+    public override void Method() {...}
+}
+\end{lstlisting}
+
+\section{Namenskonflikte}
+\textnormal{Heissen Methoden verschiedener Interfaces genau gleich, muss dies bei der Implementation deklariert werden:}
+\begin{lstlisting}
+public interface I1
+{
+    void Method();
+}
+public interface I2
+{
+    void Method();
+}
+
+public class MyClass : I1, I2
+{
+    public void Method() {...}
+    public void I1.Method() {...}
+    public void I2.Method() {...}
+}
+\end{lstlisting}
+
+\textnormal{Zugriff auf die einzelnen Methoden erfolgt gezielt via:}
+
+\begin{lstlisting}
+MyClass objekt = new MyClass();
+
+objekt.Method();
+((I1)objekt).Method();
+((I2)objekt).Method();
+\end{lstlisting}
+
+\textnormal{So kann das Verhalten in einem Programm effizient geändert werden.}
+
+\chapter{Streams}
+\textnormal{Streams sind Wege, wie Byte-Datenströme in C\# geleitet und umgeleitet werden können. Es werden Adapter- (Adaptiert), Dekorator- (Manipuliert) und Backing store Streams (Speichern) unterschieden. Wie diese verschalten werden, kann unten eingesehen werden. Streams können hintereinander geschalten werden und zwischen den Streams werden stets Bytes ausgetauscht. Die einzelnen Instanzen können auch übersprungen werden.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  0.8\columnwidth]{img/Bild_2024-11-20_141807955.png}
+\end{figure}
+
+\textnormal{Streams sind ein grundlegendes Konzept für die Daten Ein- und Ausgabe. Ein C\# Programm liest und schreibt Daten aus und in Streams.}
+\newcolumn
+
+\section{Reader-Klassen}
+\textnormal{Diese Streams können Texte, Nummern, etc. lesen. Die gängigsten zwei sind der \mintinline{latex}{TextReader} und \mintinline{latex}{BinaryReader}.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  0.9\columnwidth]{img/Bild_2024-11-20_142511039.png}
+\end{figure}
+
+\subsection{Implementationsbeispiel}
+\begin{lstlisting}
+TextReader reader = File.open("C:\\tmp\\src.txt")
+string s = reader.ReadLine();
+string s2 = reader.ReadLine();
+reader.Close();
+\end{lstlisting}
+
+\section{Writer-Klassen}
+\textnormal{Writer-Klassen schreiben bzw. generieren einen Output in ein File, Netzwerk oder ähnlich.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  0.9\columnwidth]{img/Bild_2024-11-20_142727963.png}
+\end{figure}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Nice to know]
+    \mintinline{latex}{TextReader} und \mintinline{latex}{TextWriter} unterstützen I/O mit Unicode Zeichen.\\
+    \mintinline{latex}{BinaryReader} und \mintinline{latex}{BinaryWriter} unterstützen I/O mit Binärdaten.\\
+    \mintinline{latex}{MemoryStream} liest und schreibt in den Speicher.\\
+    \mintinline{latex}{BufferedStream} erhöht die Performance\\
+    \mintinline{latex}{CryptoStream} unterstützt I/O mit verschlüsselung
+\end{tcolorbox}
+\newpage
+
+\section{Verschachtelung von Streams}
+\textnormal{Streams können hintereinander verschachtelt werden um komplexere Anwendungen zu realisieren. Folgendes Beispiel wird interpretiert:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-11-20_143920424.png}
+\end{figure}
+
+\begin{lstlisting}
+// input string und filename
+string str = "Der Computer rechnet mit allem, nur nicht mit seinem Besitzer...";
+string target = "FILE.txt"
+
+// fuer Crypto Stream
+Aes aesOut = Aes.Create();
+aesOut.Key = new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 3, 2, 6, 9, 0, 2, 5, 7 };
+aesOut.IV = new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+// beginnend von outputstream her implementieren!
+FileStream fileOut = new FileStream(target, FileMode.Create);
+CryptoStream cryptWr = new CryptoStream(fileOut, aesOut.CreateEncryptor(), CryptoStreamMode.Write);
+GZipStream gZipOut = new GZipStream(cryptWr, CompressionMode.Compress);
+BinaryWriter BinWr = new BinaryWriter(gZipOut);
+
+// close um zu flushen und abzusenden
+BinWr.Write(str);
+BinWr.Close();
+
+// fuer crypto input stream
+Aes aesIn = Aes.Create();
+aesIn.Key = new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 3, 2, 6, 9, 0, 2, 5, 7 };
+aesIn.IV = new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+// beginnend von filestream implementieren
+FileStream fileIn = new FileStream(target, FileMode.Open);
+CryptoStream cryptRd = new CryptoStream(fileIn, aesIn.CreateDecryptor(), CryptoStreamMode.Read);
+GZipStream gZipIn = new GZipStream(cryptRd, CompressionMode.Decompress);
+BinaryReader BinRd = new BinaryReader(gZipIn);
+
+string result = BinRd.ReadString();
+BinRd.Close();
+Console.WriteLine(result);  
+\end{lstlisting}
+
+\chapter{Delegates und Events}
+
+\section{Delegates}
+\textnormal{Delegates sind das Pendant zu Funktionszeiger in C. Sie haben das Schlüsselwort \mintinline{latex}{delegate} als Schlüsselwort.}
+\begin{lstlisting}
+<modifier>delegate<return type><delegate-name><parameter-list>
+// Beispiel:
+public delegate void Submit(int val, string msg);
+\end{lstlisting}
+\textnormal{Delegate Variablen sind vom Referenz-Typ und kann während der Laufzeit auf verschiedene Methoden zeigen - vorausgesetzt die korrekte Signatur.}
+
+\subsection{Implementationsbeispiel}
+\begin{lstlisting}
+// deklaration delegate typ
+private delegate void Notifier(string message);
+
+// deklaration Delegate Variable
+private Notifier doNotify;
+
+// variable eine Methode zuweisen
+static void SayHello(string sender) {
+    Console.WriteLine("Hello from " + sender);
+}
+doNotify = SayHello;
+
+// aufruf
+doNotify("Pingu");
+//=> Hello from Pingu
+\end{lstlisting}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Achtung:]
+    Ohne Zuweisung hat die Delegate Variable den Wert \mintinline{latex}{null}. Die Delegate Variablen dürfen also nur aufgerufen werden, wenn eine Methode zugewiesen wurde.
+\end{tcolorbox}
+
+\subsection{Zuweisung von Methoden}
+\textnormal{Es dürfen keine \mintinline{latex}{abstract} Methoden zugewiesen werden. Alle anderen (\mintinline{latex}{virtual} und \mintinline{latex}{override}) dürfen zugewiesen werden. Die Signatur muss mit dem Delegate-Typ übereinstimmen, inkl. Rückgabewert.}
+\newcolumn
+
+\subsection{Multicast Delegates}
+\begin{lstlisting}
+Notifier doNotify;
+doNotify = SayHello;    // Funktion zuweisen
+doNotify += SayGoodBye; // zweite Funktion zuweisen
+
+doNotify("Pingu"); // Hello from Pingu
+                   // Good bye from Pingu
+
+doNotify -= SayHello;   // Funktion abmelden
+\end{lstlisting}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Achtung:]
+    Wenn Rückgabewerte vorhanden sind, wird der letzte Rückgabewert geliefert. Sollte bei der Abarbeitung eine Exception passieren, werden die restlichen Delegates nicht mehr ausgeführt.
+\end{tcolorbox}
+
+\section{Events}
+\subsection{Begriffe}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{p{0.2\columnwidth} | p{0.7\columnwidth}}
+        \textbf{Begriff} & \textbf{Beschreibung}\\
+        \hline
+        Event & ein spezieller Anlass, über den informiert werden soll, damit darauf reagiert werden kann.\\
+        \hline
+        Publisher & Eine Instanz, die über einen Event informiert.\\
+        \hline
+        Subscriber & Eine oder mehrere Instanzen, welche an einem Event interessiert sind und darüber informiert sein wollen.\\
+        \hline
+        Notification & Die Information über einen Event, die von einem Publisher an die Subscriber geschickt wird.\\
+        \hline
+        Handler & Die Reaktion oder Handlung des Subscribers auf den Event.
+    \end{tabular}
+\end{table}
+
+\subsection{Implementation}
+\begin{lstlisting}
+// notifier
+public delegate void Notifier(string str);
+
+// publisher
+public class Model {
+  // event
+  public event Notifier NotifyViews;
+  // notification    
+  public void Update(){NotifyViews("Model..");}
+}
+
+public class View {
+  // subscriber
+  public View(Model m){m.NotifyViews+=UpdateView;}
+  // handler
+  public void UpdateView(string sender){
+    Console.WriteLine("Message:" + sender);
+  }
+}
+
+public class Program {
+  static void Main() {
+    Model m = new Model();
+    View v1 = new View(m);
+    View v2 = new View(m);
+    m.Update();
+  }
+}
+\end{lstlisting}
+
+\subsection{Schlüsselwort \mintinline{latex}{event}}
+\textnormal{Das Schlüsselwort \mintinline{latex}{event} wird verwendet, dass nur der Eigentümer, der das Event deklariert, dieses auslösen kann. Methoden (Eventhandler) können von aussen nur mit \mintinline{latex}{+=} hinzugefügt oder mit \mintinline{latex}{-=} entfernt werden. Eine Zuweisung mit \mintinline{latex}{=} wird nicht zugelassen.}
+
+\subsection{Eventhandling in .NET}
+\textnormal{In .NET haben Delegates für das Event-Handling folgende Signatur:}
+\begin{lstlisting}
+delegate void Event(object source, MyEventArgs e);
+\end{lstlisting}
+\begin{itemize}
+    \item Rückgabetyp \mintinline{latex}{void}
+    \item 1. Parameter: Sender des Events
+    \item 2. Parameter: Event Perameter verpackt in ein Objekt, das von \mintinline{latex}{System.EventArgs} abgeleitet ist
+\end{itemize}
+
+\textnormal{Implementationsbeispiel einer EventArgs Klasse:}
+\begin{lstlisting}
+public class JoystickEventArgs : EventArgs
+{
+    public JoystickEventArgs(JoystickButtons state)
+    {
+        State = state;
+    }
+
+    public JoystickButtons State { get; }
+}
+\end{lstlisting}
+
+\subsubsection{Implementation eines Handlers}
+\begin{lstlisting}
+private void MouseDownHandler(object sender, MouseButtonEventArgs e)
+{
+  Point p = e.GetPosition(this);
+  Console.WriteLine($"Mouse Position {p.X}:{p.Y}");
+}
+\end{lstlisting}
+\newpage
+
+\chapter{Multithreading}
+\textnormal{C\# erlaubt die Ausführung von Code mit Hilfe von Multithreading. Threads laufen parallel innerhalb eines Prozesses. Der Thread Scheduler stellt sicher, dass alle aktiven Threads CPU-Zeit erhalten.}
+\begin{itemize}
+    \item \textbf{Single-Core Prozessor: }\textnormal{CPU-Zeit wird mittels Zeitschlitzverfahren zwischen den Threads aufgeteilt.}
+    \item \textbf{Multi-Core Prozessor: }\textnormal{Zeit der Threads wird eine Kombination von Zeitschlitzverfahren und eine verteilung von mehreren Cores verwendet.}
+\end{itemize}
+\textnormal{Jeder Thread hat seinen eigenen Stack, Heap ist aber vom gleichen Prozess.}
+
+\section{Erzeugen von Threads}
+\begin{lstlisting}
+using System.Threading;
+public class Program
+{
+    public static void Run()
+    {
+       Console.WriteLine("Running...");
+    }
+    static void Main(string[] args)
+    {
+       Thread t = new Thread(new ThreadStart(Run));
+       t.Start();
+       Console.ReadKey(); // make main not stop
+    }
+}
+\end{lstlisting}
+\textbf{Kurzform:}
+\begin{lstlisting}
+static void main(string[] args)
+{
+    Thread t = new Thread(Run);
+    t.Start();
+    Console.ReadKey();
+}
+\end{lstlisting}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Parameterübergabe:]
+    Es kann ein Parameter mitgegeben werden. Diese können \mintinline{latex}{t.Start(5)} mitgegeben werden. Achtung: Es wird immer ein Parameter des Typs \mintinline{latex}{object} übergegeben. Entsprechend muss das Objekt gecastet werden.
+\end{tcolorbox}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Exceptions in Threads:]
+    Exceptions in Threads müssen abgefangen werden, wie es im \mintinline{latex}{main()}-Thread gewöhnt ist. Sonst wird das Programm beendet.
+\end{tcolorbox}
+
+\section{Thread Lebenszyklus}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{p{0.2\columnwidth} | p{0.7\columnwidth}}
+        \textbf{Status} & \textbf{Erklärung}\\
+        \hline
+        Unstarted: & Das Thread-Objekt ist erzeugt aber nich nicht gestartet.\\
+        \hline
+        Running: & Der Thread ist gestartet und führt Anweisungen auf dem Prozessor aus.\\
+        \hline
+        WaitSleepJoin: & Der Thread muss warten bis eine Bedingung erfüllt ist: Warten auf den Ablauf einer gewissen Zeit, das Ende eines anderen Threads oder bis I/O-Operationen zurückkehren.\\
+        \hline
+        Stopped: & Der Thread existiert nicht mehr. Das Thread-Objekt aber schon und solange es referenziert ist, kann noch darauf zugegriffen werden. Der Garbage Collector wird es entfernen, sobald die Referenz nicht mehr existiert.\\
+        \hline
+        AbortRequest: & Ein anderer Thread versucht einen anderen Thread zu beenden. Es wurde ein Abort signalisiert (.NET Framework).\\
+        \hline
+        Aborted: & Der Thread wurde durch einen anderen Thread beendet (.NET Framework).
+    \end{tabular}
+\end{table}
+
+\section{Join}
+\textnormal{Mit \mintinline{latex}{t.Join()} kann auf einen Thread gewartet werden, bis sich dieser beendet wird:}
+\begin{lstlisting}
+static void main(string[] args)
+{
+    Thread t1 = new Thread(Run);
+    t1.Start();
+    t1.Join(); // Main-Thread wartet auf t1
+}
+\end{lstlisting}
+
+\section{Synchronisationsprobleme}
+\textnormal{Synchronisation zwischen Threads ist nicht gewährleistet! Ist das System unter Last, können Threads verlangsamt oder unterbrochen werden. Es müssen, sofern gemeinsame Ressourcen verwendet werden, Vorkehrungen getroffen werden, sodass es nicht zu unerwünschtem Verhalten kommt.}
+\newcolumn
+
+\subsection{Synchronisation}
+\textnormal{Mit \mintinline{latex}{Monitor} aus dem \mintinline{latex}{System.Threading} Namespace, kann eine gewisse Synchronisation gewährleistet werden:}
+\begin{lstlisting}
+private object syncRoot = new object();
+Monitor.Enter(syncRoot);
+try
+{
+    // critical section
+    // ...
+}
+finally
+{
+    Monitor.Exit(syncRoot);
+}
+\end{lstlisting}
+\textnormal{Alternativ kann das Ganze auch etwas kürzer gehalten geschrieben werden:}
+\begin{lstlisting}
+private object syncRoot = new object();
+lock(syncRoot)
+{
+    // critical section
+    // ...
+}
+\end{lstlisting}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Lock/Monitor:]
+    Nur ein Thread kann sich innerhalb eines lock/Monitor Block bewegen. Es gewährleistet somit eine gewisse Art von Synchronisation. Es gewährleistet aber nicht die Reihenfolge, in welcher die Threads das Lock-Feld betreten.
+\end{tcolorbox}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Deadlock:]
+    Als Deadlock bezeichnet man einen Zustand des Programmes, wo verschiedene Threads in verschiedenen Lock-Felder auf andere Threads warten, jedoch diese wiederrum auf die anderen warten. Durch dies blockiert sich das ganze Programm.
+\end{tcolorbox}
+
+\chapter{Logging}
+\textnormal{Es ist schwierig produktive Systeme zu debuggen, da nicht festgehalten wird, warum das Programm abgestürzt ist beispielsweise. Logdaten sollen dem Entwickler dabei helfen, die Fehlerursache einzugrenzen. Die Bedingung muss aber sein, dass das Logging nicht viel Einfluss auf das eigentliche Programm hat. Die Lösung ist das Verwenden von einem Logging-Framework.}
+
+\section{NLog}
+\textnormal{NLog bietet viele Funktionalitäten welche von vorteil sind. Es ist Konfigurierbar mit XML-Datei oder im Source Code und lässt das Layout der Logs frei wählen. Das Ziel der Logeinträge kann für jede Klasse individuell gwählt werden. Es sind viele Targets möglich:}
+\begin{itemize}
+    \item In eine Datei
+    \item Console
+    \item Via Netzwerk auf anderen Computer
+    \item Eventlog, Syslog, Email, Push, ...
+\end{itemize}
+
+\subsection{Wichtige Befehle}
+\begin{lstlisting}
+// init
+private static readonly NLog.Logger log = NLog.LogManager.GetCurrentClassLogger();
+
+// verschiedene Stufen von Logs
+log.Trace();
+log.Warn();
+log.Error();
+log.Info();
+\end{lstlisting}
+\newpage
+
+\chapter{Netzwerk}
+\section{Begriffe}
+\textnormal{Jeder Rechner, welcher an einem Netzwerk angeschlossen ist, heisst Host. Jeder Host hat eine IP-Adresse. Von dieser gibt es IPv4 und IPv6 Adressen. IPv4 sind 32-Bit Zahlen und IPv6 128 Bit. Nebst den IP-Adressen werden auch noch Hostnamen verwendet. Die Zuordnung zwischen Hostname und IP-Adresse übernimmt der DNS-Service (Domain Name Service).}
+
+\section{Internet (4-Schichten-Modell)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  0.9\columnwidth]{img/Bild_2024-11-27_101940040.png}
+\end{figure}
+\begin{itemize}
+    \item Das Internet ist das grösste auf IP basierende Netzwerk
+    \item Um einen Teilnehmer zu identifizieren, benötigt man die IP und die Portnummer (Transportschicht: an die richtige Applikation weiterleiten)
+    \item IP + Portnummer: \textbf{Socket}
+    \item Es gibt vordefinierte Port Nummern
+\end{itemize}
+
+\section{Netzwerk-Protokolle}
+\textnormal{Um Pakete in der Transportschicht verschieben zu können, gibt es verschiedene Protokolle. Die wichtigsten zwei sind TCP und UDP.}
+
+\subsection{TCP (Transmission Control Protocol)}
+\textnormal{Bei TCP handelt es sich um ein zuverlässiges verbindungsorientiertes Bytestrom Protokoll. Die Aufgabe von TCP liegt in der Bereitstellung eines sicheren Datentransportes durch das Netzwerk.}
+
+\subsection{UDP (User Datagram Protocol)}
+\textnormal{Bei UDP handelt es sich um ein unzuverlässiges vebindungsloses Protokoll. Daten können verloren gehen und dass somit nicht alle Daten beim Ziel-Host ankommen.}
+
+\section{Client und Server}
+\textnormal{Es gibt zwei Arten von Teilnehmern im Netzwerk: Clients und Server.}
+
+\subsection{Server}
+\textnormal{Er stellt in einem Netzwerk Daten oder Ressourcen zur Verfügung. Er kann aus einem oder mehreren Computern bestehen.}
+\begin{itemize}
+    \item \textbf{Server-Programm: }\textnormal{Ein Computerprogram, das einen Dienst implementiert}
+    \item \textbf{Server-Computer: }\textnormal{Der Computer, auf welchem ein oder mehrere Server-Programme laufen}
+\end{itemize}
+
+\subsection{Client}
+\textnormal{Beim Client handelt es sich um einen Netzwerkteilnehmer, der im Netzwerk Dienste von Servern benutzt.}
+\newcolumn
+
+\chapter{Netzwerkkommunikation .NET}
+\textnormal{Der Namespace \mintinline{latex}{System.Net} beinhaltet Klassen zur Erstellung von typischen Client-Server Applikationen. Es können TCP, UDP oder HTTP Protokolle oder gar den DNS Dienst implementiert werden. Und viele mehr...}
+
+\section{TCP}
+\textnormal{Die TCP Verbindung funktioniert im chronologischen Ablauf wiefolgt:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2025-01-07_154705567.png}
+\end{figure}
+
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Achtung mit \mintinline{latex}{ReadToEnd()}:]
+    Das \mintinline{latex}{ReadToEnd} sollte im Zusammenhang mit TCP vermieden werden, da diese Methode so lange liest, bis der Stream geschlossen wird, bzw die TCP Verbindung geschlossen wird. Entsprechend entsteht dann ein Deadlock, da das Programm an diesem Ort waret, wenn die TCP Verbindung nicht geschlossen wird.
+\end{tcolorbox}
+
+\subsection{TCP-Client}
+\textnormal{Verbindungsaufbau:}
+\begin{lstlisting}
+IPAddress ip = Dns.GetHostEntry("HostName").AddressList[0];
+IPEndPoint ep = new IPEndPoint(ip, 13);
+TcpClient tcpClient = new TcpClient();
+tcpClient.Connect();
+
+// kurzform
+TcpClient tcpClient = new TcpClient();
+tcpCLient.Connect("HOSTNAME", 1234);
+\end{lstlisting}
+
+\textnormal{Kommunikation:}
+\begin{lstlisting}
+// get the underlying socket
+Socket socket = tcpClient.Client;
+
+// returns the bidirection communication stream:
+NetworkStream networkstream= tcpClient.GetStream();
+
+StreamReader sr = new StreamReader(networkstream);
+StreamWriter sw = new StreamWriter(networkstream);
+string s = sr.ReadToEnd();
+tcpClient.Close();
+\end{lstlisting}
+
+\subsection{TCP-Server}
+\begin{lstlisting}
+// configure listener
+IPEndPoint ipEndPoint = new IPEndPoint(IPAddress.Any, 13);
+TcpListener tcpLinstener = new TcpListener(ipEndPoint);
+
+// start listening (open port)
+tcpListener.Start();
+
+while(true)
+{
+    // Waiting for connection
+    TcpClient tcpClient = tcpListener.AcceptTcpClient();
+    Console.WriteLine("Client Connected: " + tcpClient.Client.RemoteEndPoint);
+
+    // send data
+    NetworkStream networkstream = tcpClient.GetStream();
+    StreamWriter sw = new StreamWriter(networkstream);
+    sw.WriteLine(" ... ");
+
+    // close connection
+    sw.Close();
+    tcpClient.Close();
+}
+\end{lstlisting}
+\newpage
+
+\section{UDP}
+\subsection{UDP-Client}
+\begin{lstlisting}
+// configure UDP client
+IPEndPoint epServer = new IPEndPoint(IPAddress.Parse("IPIPIP", 13);
+UdpClient udpClient = new UdpClient();
+
+// connect to the server
+udpClient.Connect(epServer);
+
+// transmit byte array to the server
+byte[] data = Encoding.ASCII.GetBytes("Hello");
+udpClient.Send(data, data.Length);
+
+// close the connection
+udpClient.Close();
+\end{lstlisting}
+
+\subsection{UDP-Server}
+\begin{lstlisting}
+// configure UDP listener
+IPEndPoint epRemote = new IPEndPoint(IPAddress.Any, 13);
+UdpClient udpClient = new UdpClient(epRemote);
+
+// start listening and wait for an UDP Packet
+Console.WriteLine("Waiting for a client...");
+byte[] data = udpClient.Receive(ref epRemote);
+
+// process received data
+Console.WriteLine($"Message received from {epRemote}:");
+Console.WriteLine(Encoding.ASCII.GetString(data,0,data.Length));
+
+// close the connection
+udpClient.Close();
+\end{lstlisting}
+
+\chapter{GUI (WPF)}
+\textnormal{Einfache GUI können mittels einer \mintinline{latex}{WPF-Applikation} erstellt werden. Die Sprache innerhalb eines GUI-Programms ist XAML, jedoch kann über Events C\# Code ausgelöst werden. Die XAML-Elemente, welche Events auslösen müssen, müssen einen Namen haben.}
+
+\section{Dispatcher}
+\textnormal{Ermöglicht das Auslösen von Events vom GUI-Thread oder vom eigenen Thread.}
+\begin{lstlisting}
+private void UserUpdate(object sender, ...) 
+{
+    // checking if this thread has acces to the object:
+    if (Dispatcher.CheckAccess())
+    {
+        // This thread has access to the UI thread
+        // code here...
+    }
+    else
+    {
+        // This thread has not access to the UI thread
+        // code here...
+        // place the update method on the Dispatcher of the UI thread
+        Dispatcher.Invoke(new EventHandler
+        <UserUpdateEventArgs>(UserUpdate), 
+        sender,e);
+    }
+}
+\end{lstlisting}
+\textnormal{Nur der GUI-Thread hat die Erlaubnis Änderungen am Code vorzunehmen. Deswegen muss auch der EventHandler mit diesem Thread über Invoke neu aufgerufen werden.}
+
+\section{Interatktion mit GUI-Elementen}
+\textnormal{Um auf die Elemente im GUI im Code zugreifen zu können, muss das Element benennt werden:}
+\begin{lstlisting}
+x:Name="LedButton"
+\end{lstlisting}
+\textnormal{Es kann nahezu alles benannt und damit manipuliert werden: Farben, Buttons, Textfelder, ...}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Events auf GUI:]
+    Die Events, welche auf GUI-Interaktionen reagieren, können über Doppelklick auf dem GUI-Editor, oder im Eventtab mit einem Namen registriert werden.
+\end{tcolorbox}
+
+\subsection{Wichtiges bei Interaktion}
+\textnormal{NUR der GUI Thread darf das GUI manipulieren. Falls Events das GUI steuert, muss geprüft werden, welcher Thread gerade im Handler ist. Entsprechend muss mit dem \mintinline{latex}{Dispatcher.CheckAccess} darauf reagiert werden.}
+\newcolumn
+
+\chapter{MQTT}
+\textnormal{MQTT steht für: }\textbf{M}\textnormal{essage }\textbf{Q}\textnormal{ueuing }\textbf{T}\textnormal{elemetry }\textbf{T}\textnormal{ransport\\}
+\textnormal{Basiert auf TCP und dem Publisher-Subscriber Prinzip. Teilnehmer können publishen und subscriben (1-to-Many Meldungen). MQTT wird verwendet, wenn:}
+\begin{itemize}
+    \item Wenige Daten und hohe Latenzzeiten kein Problem sind
+    \item niedrigen Datenraten, unzuverlässige Verbindung
+    \item Sensor-Anwendungen
+\end{itemize}
+\textnormal{Ein Server kann mehrere Topics verwalten.}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-12-30_111729624.png}
+\end{figure}
+
+\textnormal{Die Meldungen werden stets zu einem Topic published. Die Subscriber abonnieren dieses Topic und empfangen so alle Meldungen auf dem Topic.\\}
+
+\section{Implementation}
+\textbf{IMPLEMENTIERUNG via Basisklasse MqttDevice/Server aus Unterricht wird empfohlen, da so nicht alles von Grund auf neu programmiert werden muss.}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Packages:]
+    Um MQTT so zu verwenden, wie im Unterricht gelernt, muss folgendes Package via NuGet installiert werden: \mintinline{latex}{M2MqttDotnetCore}. 
+\end{tcolorbox}
+\textnormal{Die Initialisierung von Mqtt erfolg dann wiefolgt:}
+
+\begin{lstlisting}
+MqttClient client = new MqttClient("broker.hivemq.com");
+// Verbindung ohne Benutzer
+client.Connect("");  
+// Topic auf welches gepublisht wird
+string topic = "publishthema";
+
+// MqttKlasse erbt von MqttDevice
+MqttKlasse klasse = new MqttKlasse(client, topic);
+\end{lstlisting}
+\textbf{Ganz wichtig: }\textnormal{\mintinline{latex}{client.Connect("")} darf nicht vergessen werden. Ansonsten läuft nichts.}
+\newpage
+
+\section{Arbeiten mit MqTT}
+\subsection{Publishen}
+\textnormal{Das Publishen von Nachrichten auf ein Topic funktioniert nach folgendem Muster:}
+\begin{lstlisting}
+byte[] message = Encoding.UTF8.GetBytes(string message);
+client.Publish(string topic, message);
+\end{lstlisting}
+
+\subsection{Subscriben}
+\textnormal{Das Subscriben funktioniert wiefolgt:}
+\begin{lstlisting}
+// subscribe von topic1 und topic2 mit QOS 1
+client.Subscribe( new string[] {topic1, topic2, ...},
+    new byte[] {MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE,
+                MqttMsgBase.QOS_LEVEL_EXACTLY_ONCE,
+                ...})
+
+// Bearbeiten der Empfangenen Nachrichten im Handler
+client.MqttMsgPublishReceived += MethodeHandler;
+\end{lstlisting}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=MqTT QoS:]
+    QoS bedeutet 'Quality of service' und beinhaltet verschiedene Sicherheitsstufen:
+    \begin{itemize}
+        \item \textbf{QoS 0: }Bedeutet 'Fire and forget' und heisst, dass der Empfänger keine Bestätigung des Erhalts des publishs zurücksendet.
+        \item \textbf{QoS 1: }Stellt sicher, dass der publish sicher einmal angekommen ist. Es wird auf eine Empfangsbestätigung gewartet (PUBACK).
+        \item \textbf{QoS 2: }Stellt doppelte Sicherheit sicher. Nach PUBACK wird nochmals ein PUBREL gesendet und dann ein PUBCOMP. Erst wenn all das geklappt hat, ist der publish erfolgreich gewesen.
+    \end{itemize}
+\end{tcolorbox}
+
+\section{MqTT auf Raspy}
+\textnormal{Den Mqtt Broker auf dem Raspberry Pi kann wiefolgt bedient werden:}
+\begin{lstlisting}
+// publizieren von Meldungen:
+mosquitto_pub -h 'broker.hivemq.com' -t 'riccomat/#' -h 'Hello'
+
+// abonnieren von Topics
+mosquitto_pub -h 'broker.hivemq.com' -d -h 'broker.hivemq.com' -t 'riccomat/#'
+\end{lstlisting}
+
+\chapter{Linux}
+\section{Linux Console}
+\textnormal{Jeder Benutzer hat ein 'home' Verzeichnis. Mit dem Befehl \mintinline{latex}{cd} wird ins eigene home Verzeichnis gewechselt. mit dem Befehl \mintinline{latex}{ls} werden die Dateien in einem Verzeichnis aufgelistet. Mit dem Befehl \mintinline{latex}{cd <datei>} kann der Inhalt einer Datei angezeigt werden.}
+\begin{lstlisting}
+cd          // wechsel in Homeverzeichnis
+pi@raspy:~$ // Homeverzeichnis
+ls          // Dateien in Verzeichnis aufgelistet
+cat <datei> // Inhalt der Datei anzeigen
+\end{lstlisting}
+
+\section{Raspy Ausschalten}
+\textnormal{Der Raspberry Pi muss immer mit einem Befehl heruntergefahren werden! Der Stecker ziehen kann die Dateistruktur auf der Speicherkarte beschädigen.}
+\begin{lstlisting}
+sudo shutdown
+sudo poweroff
+
+// Beste Option:
+sudo halt
+\end{lstlisting}
+
+\section{Systemadministration}
+\begin{lstlisting}
+// Passwort aendern
+$ passwd
+
+// Liste der Benutzer
+$ sudo more /etc/passwd
+// Passwoerter (Hashes)
+$ sude cat /etc/shadow
+\end{lstlisting}
+
+\section{Linux System aktualisieren}
+\begin{lstlisting}
+// Paketlisten aktualisieren
+$ sudo apt update
+// Updates einspielen
+$ sudo apt upgrade
+\end{lstlisting}
+\newcolumn
+
+\section{Netzwerkadministration}
+\begin{lstlisting}
+// Netzwerkconfig anzeigen
+$ ifconfig
+// WLAN config anzeigen
+$ iwconfig
+// MAC Adresse von WLAN anzeigen
+$ ip link show wlan0 grep ether
+\end{lstlisting}
+
+\section{Wichtige Befehle}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-10-16_094437290.png}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-10-16_094617777.png}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \tabularcount
+
+    \begin{tabular}{p{0.2\columnwidth} | p{0.7\columnwidth}}
+        \textbf{Befehl} & \textbf{Funktion}\\
+        \hline
+        \mintinline{latex}{zless} & Zeigt komprimierte Dateien an\\
+        \hline
+        \mintinline{latex}{tail -f} & \mintinline{latex}{-f} (follow) kann eine Datei laufend überwachen.\\
+    \end{tabular}
+\end{table}
+\newpage
+
+\section{Linux Dateisystem}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-10-16_092518653.png}
+\end{figure}
+
+\subsection{Wichtige Root Verzeichnisse}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  \columnwidth]{img/Bild_2024-10-16_092705943.png}
+\end{figure}
+
+\section{Linux Berechtigungssystem}
+\begin{lstlisting}
+pi@raspy:~ ls -la
+-rw-r--r-- ...........
+-rw------- ...........
+drwx------ ...........
+drwxr-xr-x ...........
+\end{lstlisting}
+\textnormal{Die Abkürzungen sind wiefolgt: \mintinline{latex}{d}: für directory oder nicht, \mintinline{latex}{r}: Leseberechtigung, \mintinline{latex}{w}: Schreibberechtigung, \mintinline{latex}{x}: Ausführberechtigung. Die \mintinline{latex}{rwx} Konfiguration existiert drei mal hintereinander. Dies aufgrund der verschiedenen Adressen für die Berechtigungen. Die erste \mintinline{latex}{rwx} Instanz ist für den Besitzer der Datei. Die Zweite für eine ausgewählte Benutzergruppe und die Dritte für alle anderen.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =  0.5\columnwidth]{img/Bild_2024-10-16_093553590.png}
+\end{figure}
+
+\subsection{Berechtigungen ändern}
+\textnormal{Mittels dem Befehl \mintinline{latex}{chmod} kann die Berechtigung einer Datei geändert werden:}
+\begin{lstlisting}
+$ chmod ug+rw myfile.txt
+$ chmod 753 myfile.txt
+\end{lstlisting}
+\begin{table}[H]
+    \centering
+    \tabularcount
+    \begin{tabular}{p{1.5cm} p{6.7cm}}
+        \textbf{Legende:} & \\
+        \mintinline{latex}{ug} & \mintinline{latex}{u}ser, \mintinline{latex}{g}roup, \mintinline{latex}{o}ther, oder \mintinline{latex}{a}ll für die selektion, für wen die Änderung gilt.\\
+        \mintinline{latex}{+}/\mintinline{latex}{-} & Plus für das hinzufügen und Minus für das entfernen von Rechten\\
+        \mintinline{latex}{rwx} & Read, Write, Execute Recht
+    \end{tabular}
+\end{table}
+\textnormal{Das Ganze kann binär codiert werden und dann mit Ganzen Zahlen aufgeschrieben werden.}
+
+\section{Benutzermanagement}
+\begin{tcolorbox}[colback=LightBlue,colframe=DarkBlue,title=Achtung!]
+    Für jeden erstellten Benutzer wird ein Home-Verzeichnis erstellt.
+\end{tcolorbox}
+\newcolumn
+
+\subsection{Wichtige Benutzerbefehle}
+\begin{table}[H]
+    \centering
+    \tabularcount
+
+    \begin{tabular}{p{0.3\columnwidth} | p{0.6\columnwidth}}
+        \textbf{Befehl} & \textbf{Funktion}\\
+        \hline
+        \mintinline{latex}{lastlog} & Auflisten wann sich ein benutzer eingeloggt hat.\\
+        \hline
+        \mintinline{latex}{last} & zeigt eine Liste, wer sich zuletzt eingeloggt hat.\\
+        \hline
+        \mintinline{latex}{sudo adduser} \mintinline{latex}{chris} & Erstellen Benutzer, Dialog von allen relevanten Infos erfolgen anschliessend.\\
+        \hline
+        \mintinline{latex}{sudo deluser} \mintinline{latex}{chris} & Löschen des Benutzers, ohne dass die Homedateien gelöscht werden.\\
+        \hline
+        \mintinline{latex}{sudo deluser} \mintinline{latex}{chris} \mintinline{latex}{--remove-home} & Löschen des Benutzers. Das Homeverzeichnis wird mitgelöscht\\
+        \hline
+        \mintinline{latex}{sudo deluser} \mintinline{latex}{chris} \mintinline{latex}{--remove-all-files} & Löschen des Benutzers. Sämtliche Dateien, die der User besitzt werden gelöscht.\\
+        \hline
+        \mintinline{latex}{sudo gpasswd} \mintinline{latex}{-a chris} \mintinline{latex}{sudo} & Chris wird der Gruppe Sudo hinzugefügt\\
+        \hline
+        \mintinline{latex}{gpasswd -d} \mintinline{latex}{chris sudo} & Chris wird der Gruppe Sudo entfernt\\
+    \end{tabular}
+\end{table}
+
+\subsection{Benutzerinformationen}
+\begin{table}[H]
+    \centering
+    \tabularcount
+
+    \begin{tabular}{p{0.2\columnwidth} | p{0.7\columnwidth}}
+        \textbf{Befehl} & \textbf{Funktion}\\
+        \hline
+        \mintinline{latex}{/etc/skel} & Template für Benutzerhome Verzeichnis. Wird immer reinkopiert, wenn ein neuer Benutzer erstellt wird.\\
+        \hline
+        \mintinline{latex}{/etc/passwd} & Erfasst das Benutzerpasswort\\
+        \hline
+        \mintinline{latex}{/etc/shadow} & Passwort wird als Hash erfasst\\
+    \end{tabular}
+\end{table}
+
+\section{Programme kompilieren und ausführen}
+\begin{lstlisting}
+$ dotnet new console    // Programm erstellen
+$ dotnet run            // Programm ausfuehren
+\end{lstlisting}
+
+\subsection{Foreground / Background}
+\textnormal{Mit dem Befehl \mintinline{latex}{bg [Jobnummer]} wird der Befehl in den Hintergrund gestellt. Mit \mintinline{latex}{fg} holt man ihn wieder in den Vordergrund.}
+\begin{lstlisting}
+$ bg [Jobnummer] // Job in Hintergrund
+$ fg [Jobnummer] // Job in Vordergrund
+$ kill %[Jobnummer] // Job killen/beenden
+\end{lstlisting}
+
+\textnormal{Mit dem Befehl \mintinline{latex}{screen} können Anwendungen im Hintergrund weiterlaufen, auch wenn sich der Benutzer vom System abmeldet, oder die SSH Verbindung getrennt wird.}
+
+\subsection{Prozesse beenden}
+\begin{lstlisting}
+$ kill SIGNAL PID     // Beenden
+$ ps ps-U             // Liefert Prozesse / PID
+$ -15     // sanfter Befehl an Programm sich zu beenden
+$ -9      // Befehl an Kernel das Programm zu beenden
+$ pgrep   // Prozess ID bestimmen
+$ pkill   // Prozess mit Namen beenden
+\end{lstlisting}
+\chapter{SSH-Verbindung}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{img/Bild_2024-10-23_134210963.png}
+\end{figure}
+\textnormal{SSH ist eine bidirektionale Kommunikationsschnittstelle über das Netzwerk. Es ermöglicht Filetransfer und dass Befehle auf anderen Computern ausgeführt werden können.}
+
+\section{Symmetrische Verschlüsselung}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{img/Bild_2024-10-23_134456394.png}
+\end{figure}
+
+\begin{itemize}
+    \item Sender und Empfänger benutzen denselben Schlüssel
+    \item Schnelles Verfahren und hohe Sicherheit
+    \item \textbf{Bsp:} AES, Twofish, Serpent, Blowfish, ...
+\end{itemize}
+\newpage
+
+\section{Asymmetrische Verschlüsselung}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{img/Bild_2024-10-23_134657047.png}
+\end{figure}
+
+\begin{itemize}
+    \item Sender verschlüsselt mit öffentlichem Schlüssel
+    \item Empfänger entschlüsselt mit privatem Schlüssel
+    \item Benötigt 10'000 Mal mehr Rechenleistung als symmetrisch
+\end{itemize}
+
+\section{Digitale Signatur (Public Private Key)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{img/Bild_2024-10-23_134843443.png}
+\end{figure}
+
+\begin{itemize}
+    \item Sender verschlüsselt Prüfsumme mit Private Key
+    \item Verfikation von verschlüsselter Prüfsumme Empfänger mit öffentlichem Key
+\end{itemize}
+\section{SSH - Verbindungsaufbau}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{img/Bild_2024-10-23_135107304.png}
+\end{figure}
+\newcolumn
+
+\chapter{Raspy - Service erstellen}
+\textnormal{Um ein Programm beim Starten eines Linux Systems auszuführen, muss der \mintinline{latex}{systemd} init-Prozess verwendet werden, bzw eine \mintinline{latex}{systemd}-Konfiguration anlegen. Folgende Schritte müssen eingeleitet werden:}
+\begin{enumerate}
+    \item Erstellen einer normalen Console App
+    \item Test mit \mintinline{latex}{dotnet}, ob das Programm ordnungsgemäss funktioniert
+    \item Erstellen einer neuen Unit-Datei:
+    \begin{lstlisting}
+sudo nano /etc/systemd/system/hello-world.service
+    \end{lstlisting}
+    \item Erstellen der Datei mit folgendem Inhalt:
+\begin{lstlisting}
+[Unit]
+Description=My Hello World Service
+After=multi-user.target
+
+[Service]
+Type=idle
+ExecStart=/usr/local/bin/dotnet /home/pi/netcore/HelloWorld/HelloWorld.dll
+
+[Install]
+WantedBy=multi-user.target
+\end{lstlisting}
+    \item Die Unit-Datei erstellt den Service
+    \item Berechtigungen anpassen:
+    \begin{lstlisting}
+sudo chmod 644 /etc/systemd/system/hello-world.service
+    \end{lstlisting}
+    \item Wenn ein neuen Service erstellt wurde, müssen wir das dem Daemon mitteilen:
+    \begin{lstlisting}
+sudo system ctl daemon-reload
+    \end{lstlisting}
+    \item Kontrolle des Status des Services:
+    \begin{lstlisting}
+sudo systemctl status hello-world
+    \end{lstlisting}
+    \item Einschalten des Services:
+    \begin{lstlisting}
+sudo systemctl enable hello-world
+    \end{lstlisting}
+    \item Manuelles Starten des Services (mit 'Q' beenden):
+    \begin{lstlisting}
+sudo systemctl start hello-world
+    \end{lstlisting}
+    \item Überprüfen ob alles ordnungsgemäss gelaufen ist:
+    \begin{lstlisting}
+sudo systemctl status hello-world
+    \end{lstlisting}
+    \item Überprüfen, ob der Service 'enabled' ist:
+    \begin{lstlisting}
+systemctl list-unit-files | grep hello-world
+    \end{lstlisting}
+    \item Überprüfen der Ausführung und Ausgaben des Systems mit: (nach reboot!)
+    \begin{lstlisting}
+journalctl -u hello-world
+    \end{lstlisting}
+\end{enumerate}
